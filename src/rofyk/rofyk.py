@@ -1,7 +1,7 @@
 from .argument_parsing import parse_arguments
 from .cache import Cache
 from .clipboarder.clipboarder import Clipboarder
-from .models.action import Action
+from .models.action import CANCEL, Action
 from .selector.selector import Selector
 from .typer.typer import Typer
 from .ykman import Ykman
@@ -23,15 +23,17 @@ class Rofyk(object):
             cache = Cache()
             entries = cache.sorted(entries)
 
-        (selected_action, selected_entry) = self.selector.show_selection(
+        result = self.selector.show_selection(
             entries,
             self.args.prompt,
             self.args.parsed_keybindings,
             self.args.selector_args,
         )
 
-        if selected_action == Action.CANCEL:
+        if isinstance(result, CANCEL):
             return
+
+        (selected_entry, selected_action) = result
 
         entry = self.ykman.fetch_credentials(selected_entry)
 

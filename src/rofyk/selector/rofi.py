@@ -1,9 +1,8 @@
 import re
 from subprocess import run
-from typing import List, Tuple, Union
 
 from ..abstractionhelper import is_installed
-from ..models.action import Action
+from ..models.action import CANCEL, Action
 from ..models.entry import Entry
 from ..models.keybinding import Keybinding
 from .selector import Selector
@@ -20,11 +19,11 @@ class Rofi(Selector):
 
     def show_selection(
         self,
-        entries: List[Entry],
+        entries: list[Entry],
         prompt: str,
-        keybindings: List[Keybinding],
-        additional_args: List[str],
-    ) -> Tuple[Union[Action, None], Union[Entry, None]]:
+        keybindings: list[Keybinding],
+        additional_args: list[str],
+    ) -> CANCEL | tuple[Entry, Action | None]:
         parameters = [
             "rofi",
             "-markup-rows",
@@ -44,16 +43,16 @@ class Rofi(Selector):
         )
 
         if rofi.returncode == 1:
-            return Action.CANCEL, None
+            return CANCEL()
         elif rofi.returncode >= 10:
             keybinding = keybindings[(rofi.returncode - 10)]
             return_action = keybinding.action
         else:
             return_action = None
 
-        return return_action, self.__parse_formatted_string(rofi.stdout)
+        return self.__parse_formatted_string(rofi.stdout), return_action
 
-    def __format_entries(self, entries: List[Entry]) -> List[str]:
+    def __format_entries(self, entries: list[Entry]) -> list[str]:
         max_width = self._calculate_max_width(entries)
         return [f"<b>{it.name}</b>{self._justify(it, max_width)}  {it.username}" for it in entries]
 

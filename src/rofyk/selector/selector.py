@@ -1,8 +1,7 @@
 import re
 from abc import ABC, abstractmethod
-from typing import List, Tuple, Union
 
-from ..models.action import Action
+from ..models.action import CANCEL, Action
 from ..models.entry import Entry
 from ..models.keybinding import Keybinding
 
@@ -42,15 +41,15 @@ class Selector(ABC):
     @abstractmethod
     def show_selection(
         self,
-        entries: List[Entry],
+        entries: list[Entry],
         prompt: str,
-        keybindings: List[Keybinding],
-        additional_args: List[str],
-    ) -> Tuple[Union[Action, None], Union[Entry, None]]:
+        keybindings: list[Keybinding],
+        additional_args: list[str],
+    ) -> CANCEL | tuple[Entry, Action | None]:
         pass
 
     @staticmethod
-    def _calculate_max_width(entries: List[Entry]) -> int:
+    def _calculate_max_width(entries: list[Entry]) -> int:
         return max(len(it.name) for it in entries)
 
     @staticmethod
@@ -58,7 +57,7 @@ class Selector(ABC):
         whitespace_length = max_width - len(entry.name)
         return " " * whitespace_length
 
-    def _default_format(self, entries: List[Entry]) -> List[str]:
+    def _default_format(self, entries: list[Entry]) -> list[str]:
         max_width = self._calculate_max_width(entries)
         return [f"{it.name}{self._justify(it, max_width)}  {it.username}" for it in entries]
 

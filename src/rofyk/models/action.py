@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from enum import Enum
 
 
@@ -5,4 +6,8 @@ class Action(Enum):
     TYPE = "type"
     COPY = "copy"
     PRINT = "print"
-    CANCEL = "cancel"
+
+
+@dataclass(frozen=True)
+class CANCEL:
+    pass

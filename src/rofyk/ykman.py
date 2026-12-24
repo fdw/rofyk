@@ -1,11 +1,10 @@
 from subprocess import run
-from typing import List
 
 from .models.entry import Entry
 
 
 class Ykman:
-    def list_entries(self) -> List[Entry]:
+    def list_entries(self) -> list[Entry]:
         rbw = run(["ykman", "oath", "accounts", "list"], encoding="utf-8", capture_output=True)
 
         if rbw.returncode != 0:

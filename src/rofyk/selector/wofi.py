@@ -1,8 +1,7 @@
 from subprocess import run
-from typing import List, Tuple, Union
 
 from ..abstractionhelper import is_installed, is_wayland
-from ..models.action import Action
+from ..models.action import CANCEL, Action
 from ..models.entry import Entry
 from ..models.keybinding import Keybinding
 from .selector import Selector
@@ -19,11 +18,11 @@ class Wofi(Selector):
 
     def show_selection(
         self,
-        entries: List[Entry],
+        entries: list[Entry],
         prompt: str,
-        keybindings: List[Keybinding],
-        additional_args: List[str],
-    ) -> Tuple[Union[Action, None], Union[Entry, None]]:
+        keybindings: list[Keybinding],
+        additional_args: list[str],
+    ) -> CANCEL | tuple[Entry, Action | None]:
         wofi = run(
             ["wofi", "--dmenu", "-p", prompt, *additional_args],
             input="\n".join(self._default_format(entries)),
@@ -32,6 +31,6 @@ class Wofi(Selector):
         )
 
         if wofi.returncode == 0:
-            return None, self._parse_default_formatted_entry(wofi.stdout)
+            return self._parse_default_formatted_entry(wofi.stdout), None
         else:
-            return Action.CANCEL, None
+            return CANCEL()
