@@ -59,5 +59,6 @@ class Rofi(Selector):
 
     def __parse_formatted_string(self, formatted_string: str) -> Entry:
         match = re.compile("<b>(?P<name>.*?) *</b>(?P<username>.*)").search(formatted_string)
+        assert match is not None
 
         return Entry(match.group("name"), match.group("username").strip())

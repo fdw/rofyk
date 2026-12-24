@@ -64,6 +64,7 @@ class Selector(ABC):
 
     def _parse_default_formatted_entry(self, formatted_entry: str) -> Entry:
         match = re.compile("(?P<name>.*?) *  (?P<username>.*)").search(formatted_entry)
+        assert match is not None
 
         return Entry(match.group("name").strip(), match.group("username").strip())
 

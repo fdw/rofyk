@@ -67,7 +67,8 @@ def parse_arguments() -> argparse.Namespace:
         action="store",
         type=int,
         default=0,
-        help="Limit the duration in seconds passwords stay in your clipboard. When not set or <= 0, passwords stay indefinitely.",
+        help="Limit the duration in seconds passwords stay in your clipboard. "
+        "When not set or <= 0, passwords stay indefinitely.",
     )
     parser.add_argument("--no-cache", dest="use_cache", action="store_false", help="Don't save history in cache")
     parser.set_defaults(use_cache=True)
