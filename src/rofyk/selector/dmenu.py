@@ -1,7 +1,7 @@
 from subprocess import run
 
 from ..abstractionhelper import is_installed
-from ..models.action import CANCEL, Action
+from ..models.action import CANCEL, DEFAULT, Action
 from ..models.entry import Entry
 from ..models.keybinding import Keybinding
 from .selector import Selector
@@ -22,7 +22,7 @@ class Dmenu(Selector):
         prompt: str,
         keybindings: list[Keybinding],
         additional_args: list[str],
-    ) -> CANCEL | tuple[Entry, Action | None]:
+    ) -> CANCEL | tuple[Entry, Action | DEFAULT]:
         dmenu = run(
             ["dmenu", "-p", prompt, *additional_args],
             input="\n".join(self._default_format(entries)),
@@ -31,6 +31,6 @@ class Dmenu(Selector):
         )
 
         if dmenu.returncode == 0:
-            return self._parse_default_formatted_entry(dmenu.stdout), None
+            return self._parse_default_formatted_entry(dmenu.stdout), DEFAULT()
         else:
             return CANCEL()

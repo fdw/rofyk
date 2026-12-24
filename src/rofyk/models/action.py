@@ -11,3 +11,8 @@ class Action(Enum):
 @dataclass(frozen=True)
 class CANCEL:
     pass
+
+
+@dataclass(frozen=True)
+class DEFAULT:
+    pass

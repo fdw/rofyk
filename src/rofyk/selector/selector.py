@@ -1,7 +1,7 @@
 import re
 from abc import ABC, abstractmethod
 
-from ..models.action import CANCEL, Action
+from ..models.action import CANCEL, DEFAULT, Action
 from ..models.entry import Entry
 from ..models.keybinding import Keybinding
 
@@ -45,7 +45,7 @@ class Selector(ABC):
         prompt: str,
         keybindings: list[Keybinding],
         additional_args: list[str],
-    ) -> CANCEL | tuple[Entry, Action | None]:
+    ) -> CANCEL | tuple[Entry, Action | DEFAULT]:
         pass
 
     @staticmethod

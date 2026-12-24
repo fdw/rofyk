@@ -1,7 +1,7 @@
 from .argument_parsing import parse_arguments
 from .cache import Cache
 from .clipboarder.clipboarder import Clipboarder
-from .models.action import CANCEL, Action
+from .models.action import CANCEL, DEFAULT, Action
 from .selector.selector import Selector
 from .typer.typer import Typer
 from .ykman import Ykman
@@ -40,7 +40,7 @@ class Rofyk(object):
         if self.args.use_cache:
             cache.update(selected_entry)
 
-        if selected_action is not None:
+        if not isinstance(selected_action, DEFAULT):
             self.args.action = selected_action
 
         self.__execute_action(entry)
@@ -50,5 +50,6 @@ class Rofyk(object):
             self.typer.type_characters(totp, self.args.key_delay, self.active_window)
         elif self.args.action == Action.COPY:
             self.clipboarder.copy_to_clipboard(totp)
+            self.clipboarder.clear_clipboard_after(self.args.clear)
         elif self.args.action == Action.PRINT:
             print(totp)

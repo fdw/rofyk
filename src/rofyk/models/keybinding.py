@@ -6,4 +6,4 @@ from .action import Action
 @dataclass
 class Keybinding:
     shortcut: str
-    action: Action | None
+    action: Action

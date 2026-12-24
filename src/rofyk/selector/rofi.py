@@ -2,7 +2,7 @@ import re
 from subprocess import run
 
 from ..abstractionhelper import is_installed
-from ..models.action import CANCEL, Action
+from ..models.action import CANCEL, DEFAULT, Action
 from ..models.entry import Entry
 from ..models.keybinding import Keybinding
 from .selector import Selector
@@ -23,7 +23,7 @@ class Rofi(Selector):
         prompt: str,
         keybindings: list[Keybinding],
         additional_args: list[str],
-    ) -> CANCEL | tuple[Entry, Action | None]:
+    ) -> CANCEL | tuple[Entry, Action | DEFAULT]:
         parameters = [
             "rofi",
             "-markup-rows",
@@ -48,7 +48,7 @@ class Rofi(Selector):
             keybinding = keybindings[(rofi.returncode - 10)]
             return_action = keybinding.action
         else:
-            return_action = None
+            return_action = DEFAULT()
 
         return self.__parse_formatted_string(rofi.stdout), return_action
 

@@ -11,7 +11,7 @@ from .paths import config_file_locations
 
 def parse_arguments() -> argparse.Namespace:
     parser = configargparse.ArgumentParser(
-        description="Insert or copy passwords and usernames from Bitwarden using rofi or rofi-likes.",
+        description="Choose and type or copy TOTPs from your YubiKey using rofi or rofi-likes.",
         default_config_files=config_file_locations,
     )
     parser.add_argument("--version", action="version", version="rofyk " + __version__)
@@ -48,7 +48,7 @@ def parse_arguments() -> argparse.Namespace:
         dest="clipboarder",
         action="store",
         type=str,
-        choices=["xsel", "xclip", "wl-copy"],
+        choices=["xsel", "xclip", "wl-copy", "wl-copy-legacy"],
         default=None,
         help="Choose the application to access the clipboard with",
     )
