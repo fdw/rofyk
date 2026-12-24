@@ -31,7 +31,7 @@ Note that it needs `configargparse` to work.
 
 ## Dependencies
 You also need:
-- Python 3.9 or higher
+- Python 3.11 or higher
 - `rofi`, `wofi`, `fuzzel`, `bemenu` or `dmenu`
 - Something to programmatically type characters into other applications. Depending on your display server, it's `xdotool`, `wtype`, `ydotool` or `dotool`.
 - Something to copy text to the clipboard. Again, depending on the display server, you want `xclip`, `xsel` or `wl-copy`.
