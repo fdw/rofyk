@@ -50,7 +50,7 @@ otherwise it will fail.
 	or _print_. Multiple keybindings are concatenated with a comma.
 
 	This feature is only available in selectors that support custom
-	keybindings (currently *rofi*); see _KEYBINDINGS_.
+	keybindings (currently *rofi* and *fuzzel*); see _KEYBINDINGS_.
 
 *--clear-after*=_SECONDS_
 	Clear the TOTP from the clipboard after _SECONDS_ seconds. Set
@@ -110,7 +110,7 @@ The following keybindings are active by default (configurable via
 - _Alt+t_: type the TOTP
 - _Alt+c_: copy the TOTP
 
-Custom keybindings are only supported by the _rofi_ selector.
+Custom keybindings are supported by the _rofi_ and _fuzzel_ selectors.
 
 The other selectors ignore the keybindings and only provide the
 default _Enter_ confirmation.

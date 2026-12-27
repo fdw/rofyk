@@ -56,6 +56,12 @@ def make_rofyk():
 
 
 @pytest.fixture
+def entries() -> list[Entry]:
+    """The standard selection presented to a selector."""
+    return [Entry("Example", "alice", "12345678"), Entry("Other", "bob", "87654321")]
+
+
+@pytest.fixture
 def ykman_run(monkeypatch) -> YkmanScript:
     """Replaces subprocess.run in rofyk.ykman with a recording fake."""
     script = YkmanScript()
@@ -84,6 +90,22 @@ def notify_send_run(monkeypatch) -> FakeRun:
     """Replaces subprocess.run in rofyk.notifier.notify_send with a recording fake."""
     run = FakeRun()
     monkeypatch.setattr("rofyk.notifier.notify_send.run", run)
+    return run
+
+
+@pytest.fixture
+def rofi_run(monkeypatch) -> FakeRun:
+    """Replaces subprocess.run in rofyk.selector.rofi with a recording fake."""
+    run = FakeRun()
+    monkeypatch.setattr("rofyk.selector.rofi.run", run)
+    return run
+
+
+@pytest.fixture
+def fuzzel_run(monkeypatch) -> FakeRun:
+    """Replaces subprocess.run in rofyk.selector.fuzzel with a recording fake."""
+    run = FakeRun()
+    monkeypatch.setattr("rofyk.selector.fuzzel.run", run)
     return run
 
 

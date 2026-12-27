@@ -29,28 +29,33 @@ class Rofi(Selector):
             "-dmenu",
             "-i",
             "-sort",
+            "-format",
+            "i",
             "-p",
             prompt,
-            *additional_args,
         ]
+        for index, keybinding in enumerate(keybindings):
+            parameters.extend([f"-kb-custom-{index + 1}", keybinding.shortcut])
+        parameters.extend(additional_args)
 
-        formatted_entries = self.__format_entries(entries)
         rofi = run(
             parameters,
-            input="\n".join(formatted_entries),
+            input="\n".join(self.__format_entries(entries)),
             capture_output=True,
             encoding="utf-8",
         )
 
         if rofi.returncode == 1:
             return CANCEL()
-        elif rofi.returncode >= 10:
-            keybinding = keybindings[(rofi.returncode - 10)]
-            return_action = keybinding.action
+        elif 10 <= rofi.returncode < 10 + len(keybindings):
+            return_action = keybindings[rofi.returncode - 10].action
         else:
             return_action = DEFAULT()
 
-        return self._find_entry_from_list(entries, formatted_entries, rofi.stdout), return_action
+        if not rofi.stdout.strip():
+            return CANCEL()
+
+        return entries[int(rofi.stdout)], return_action
 
     def __format_entries(self, entries: list[Entry]) -> list[str]:
         max_width = self._calculate_max_width(entries)

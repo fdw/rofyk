@@ -143,9 +143,10 @@ class FakeRun:
         self.calls = []
         self.clipboard_content = ""
         self.returncode = 0
+        self.stdout = ""
 
     def __call__(self, cmd, **kwargs):
         self.calls.append(cmd)
         if cmd[0] == "wl-paste":
             return FakeResult(0, stdout=self.clipboard_content)
-        return FakeResult(self.returncode)
+        return FakeResult(self.returncode, stdout=self.stdout)

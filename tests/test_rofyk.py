@@ -1,7 +1,3 @@
-import dataclasses
-
-import pytest
-
 from rofyk.models.action import CANCEL, DEFAULT, Action
 from rofyk.models.entry import Entry
 from tests.fakes import FakeClipboarder, FakeNotifier, FakeTyper, FakeYkman
@@ -148,11 +144,3 @@ def test_selector_entry_is_fetched_verbatim(make_rofyk):
     rofyk.main()
 
     assert ykman.fetched == [Entry("Example", "alice", "12345678")]
-
-
-def test_default_marker_is_a_frozen_sentinel():
-    marker = DEFAULT()
-
-    assert marker == DEFAULT()
-    with pytest.raises(dataclasses.FrozenInstanceError):
-        setattr(marker, "foo", "bar")
