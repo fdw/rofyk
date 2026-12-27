@@ -1,11 +1,15 @@
 import sys
-from subprocess import run
+from subprocess import PIPE, Popen, run
 from typing import Sequence
 
 from .models.entry import Entry
+from .notifier.notifier import Notifier
 
 
 class Ykman:
+    def __init__(self, notifier: Notifier) -> None:
+        self.__notifier = notifier
+
     def list_entries(self, yubikeys: list[str] = []) -> list[Entry]:
         entries = []
         for serial in yubikeys or [""]:
@@ -35,7 +39,7 @@ class Ykman:
         return entries
 
     def fetch_totp(self, entry: Entry) -> str:
-        return run(
+        process = Popen(
             [
                 "ykman",
                 *(["--device", entry.serial] if entry.serial else []),
@@ -45,6 +49,24 @@ class Ykman:
                 "--single",
                 f"{entry.name}:{entry.username}",
             ],
-            capture_output=True,
+            stdout=PIPE,
+            stderr=PIPE,
             encoding="utf-8",
-        ).stdout.strip("\n")
+        )
+        assert process.stderr is not None
+        assert process.stdout is not None
+
+        first_line = process.stderr.readline()
+        if "Touch your YubiKey" in first_line:
+            self.__notifier.notify(f"Touch your YubiKey to get the TOTP for {entry.account_name}")
+        stderr = first_line + process.stderr.read()
+
+        totp = process.stdout.read()
+        process.wait()
+
+        if process.returncode != 0:
+            print("Could not get a code from ykman. Did you touch your YubiKey in time?", file=sys.stderr)
+            print(stderr, file=sys.stderr, end="")
+            exit(13)
+
+        return totp.strip("\n")

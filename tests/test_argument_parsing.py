@@ -23,12 +23,19 @@ def test_defaults(monkeypatch):
     assert args.selector is None
     assert args.clipboarder is None
     assert args.typer is None
+    assert args.use_notify_send is False
 
 
 def test_clear_after(monkeypatch):
     args = parse(monkeypatch, "--clear-after", "42")
 
     assert args.clear == 42
+
+
+def test_use_notify_send(monkeypatch):
+    args = parse(monkeypatch, "--use-notify-send")
+
+    assert args.use_notify_send is True
 
 
 def test_clipboarder_accepts_wl_copy_legacy(monkeypatch):

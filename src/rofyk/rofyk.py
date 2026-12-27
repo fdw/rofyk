@@ -2,6 +2,8 @@ from .argument_parsing import parse_arguments
 from .cache import Cache
 from .clipboarder.clipboarder import Clipboarder
 from .models.action import CANCEL, DEFAULT, Action
+from .models.entry import Entry
+from .notifier.notifier import Notifier
 from .selector.selector import Selector
 from .typer.typer import Typer
 from .ykman import Ykman
@@ -10,7 +12,8 @@ from .ykman import Ykman
 class Rofyk(object):
     def __init__(self) -> None:
         self.args = parse_arguments()
-        self.ykman = Ykman()
+        self.notifier = Notifier.best_option(self.args.use_notify_send)
+        self.ykman = Ykman(self.notifier)
         self.selector = Selector.best_option(self.args.selector)
         self.typer = Typer.best_option(self.args.typer)
         self.clipboarder = Clipboarder.best_option(self.args.clipboarder)
@@ -43,13 +46,16 @@ class Rofyk(object):
         if not isinstance(selected_action, DEFAULT):
             self.args.action = selected_action
 
-        self.__execute_action(totp)
+        self.__execute_action(selected_entry, totp)
 
-    def __execute_action(self, totp: str) -> None:
+    def __execute_action(self, entry: Entry, totp: str) -> None:
         if self.args.action == Action.TYPE:
             self.typer.type_characters(totp, self.args.key_delay, self.active_window)
         elif self.args.action == Action.COPY:
             self.clipboarder.copy_to_clipboard(totp)
+
+            self.notifier.notify(f"TOTP for {entry.account_name} copied to clipboard")
+
             self.clipboarder.clear_clipboard_after(self.args.clear)
         elif self.args.action == Action.PRINT:
             print(totp)

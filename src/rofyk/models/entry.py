@@ -11,6 +11,10 @@ class Entry:
     username: str = ""
     serial: str = ""
 
+    @property
+    def account_name(self) -> str:
+        return self.name if not self.username else f"{self.name}:{self.username}"
+
     @cached_property
     def hashed(self) -> str:
         m = sha1()
