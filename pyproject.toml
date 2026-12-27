@@ -25,6 +25,7 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/rofyk"]
+include = ["docs/rofyk.1"]
 
 [dependency-groups]
 dev = [

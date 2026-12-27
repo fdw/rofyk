@@ -84,18 +84,8 @@ def parse_arguments() -> argparse.Namespace:
         dest="keybindings",
         action="store",
         type=str,
-        default=",".join(
-            [
-                "Alt+1:type",
-                "Alt+2:type",
-                "Alt+3:type",
-                "Alt+4:type",
-                "Alt+c:copy",
-                "Alt+u:copy",
-                "Alt+t:copy",
-            ]
-        ),
-        help="Define keyboard shortcuts in the format <shortcut>:<action>:<target>, separated with a comma",
+        default="Alt+t:type,Alt+c:copy",
+        help="Define keyboard shortcuts in the format <shortcut>:<action>, separated with a comma",
     )
     parser.add_argument(
         "--yubikey",
