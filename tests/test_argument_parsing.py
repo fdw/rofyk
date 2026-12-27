@@ -37,6 +37,18 @@ def test_clipboarder_accepts_wl_copy_legacy(monkeypatch):
     assert args.clipboarder == "wl-copy-legacy"
 
 
+def test_yubikey_defaults_to_no_filter(monkeypatch):
+    args = parse(monkeypatch)
+
+    assert args.yubikey == []
+
+
+def test_yubikey_is_repeatable_and_keeps_serials_as_strings(monkeypatch):
+    args = parse(monkeypatch, "--yubikey", "12345678", "--yubikey", "87654321")
+
+    assert args.yubikey == ["12345678", "87654321"]
+
+
 def test_keybindings_always_parse_to_real_actions(monkeypatch):
     args = parse(monkeypatch)
 

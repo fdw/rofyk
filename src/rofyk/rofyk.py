@@ -17,7 +17,7 @@ class Rofyk(object):
         self.active_window = self.typer.get_active_window()
 
     def main(self) -> None:
-        entries = self.ykman.list_entries()
+        entries = self.ykman.list_entries(self.args.yubikey)
 
         if self.args.use_cache:
             cache = Cache()
@@ -35,7 +35,7 @@ class Rofyk(object):
 
         (selected_entry, selected_action) = result
 
-        entry = self.ykman.fetch_credentials(selected_entry)
+        totp = self.ykman.fetch_totp(selected_entry)
 
         if self.args.use_cache:
             cache.update(selected_entry)
@@ -43,7 +43,7 @@ class Rofyk(object):
         if not isinstance(selected_action, DEFAULT):
             self.args.action = selected_action
 
-        self.__execute_action(entry)
+        self.__execute_action(totp)
 
     def __execute_action(self, totp: str) -> None:
         if self.args.action == Action.TYPE:

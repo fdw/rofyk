@@ -1,5 +1,6 @@
 # NEXT
 ## Added
+- Support for multiple YubiKeys with `--yubikey <serial>` parameter.
 - Clear clipboard after the TOTP has been copied.
 - Use wlcopy's `--sensitive` so the TOTP is not stored in a clipboard manager.
 

@@ -78,10 +78,14 @@ class StubSelector(Selector):
 
 
 class StubYkman(Ykman):
-    def list_entries(self) -> list[Entry]:
-        return [Entry("Example", "alice")]
+    def __init__(self):
+        self.fetched = []
 
-    def fetch_credentials(self, entry: Entry) -> str:
+    def list_entries(self, yubikeys: list[str] = []) -> list[Entry]:
+        return [Entry("Example", "alice", "12345678")]
+
+    def fetch_totp(self, entry: Entry) -> str:
+        self.fetched.append(entry)
         return "123456"
 
 
@@ -101,13 +105,14 @@ def build_rofyk(
         prompt="prompt",
         parsed_keybindings=[],
         selector_args=[],
+        yubikey=None,
     )
     rofyk.active_window = "0x1"
     rofyk.clipboarder = clipboarder if clipboarder is not None else StubClipboarder()
     rofyk.typer = typer if typer is not None else StubTyper()
     rofyk.ykman = StubYkman()
     if selector_result is None:
-        selector_result = (Entry("Example", "alice"), DEFAULT())
+        selector_result = (Entry("Example", "alice", "12345678"), DEFAULT())
     rofyk.selector = StubSelector(selector_result)
     return rofyk
 
@@ -192,6 +197,16 @@ def test_cancel_does_nothing():
 
     assert typer.typed == []
     assert clipboarder.copied == []
+
+
+def test_selector_entry_is_fetched_verbatim():
+    ykman = StubYkman()
+    rofyk = build_rofyk(Action.PRINT)
+    rofyk.ykman = ykman
+
+    rofyk.main()
+
+    assert ykman.fetched == [Entry("Example", "alice", "12345678")]
 
 
 def test_default_marker_is_a_frozen_sentinel():

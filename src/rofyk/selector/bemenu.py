@@ -23,14 +23,15 @@ class Bemenu(Selector):
         keybindings: list[Keybinding],
         additional_args: list[str],
     ) -> CANCEL | tuple[Entry, Action | DEFAULT]:
+        formatted_entries = self._default_format(entries)
         bemenu = run(
             ["bemenu", "-p", prompt, *additional_args],
-            input="\n".join(self._default_format(entries)),
+            input="\n".join(formatted_entries),
             capture_output=True,
             encoding="utf-8",
         )
 
         if bemenu.returncode == 0:
-            return self._parse_default_formatted_entry(bemenu.stdout), DEFAULT()
+            return self._find_entry_from_list(entries, formatted_entries, bemenu.stdout), DEFAULT()
         else:
             return CANCEL()

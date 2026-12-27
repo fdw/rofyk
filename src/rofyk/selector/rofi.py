@@ -1,4 +1,3 @@
-import re
 from subprocess import run
 
 from ..abstractionhelper import is_installed
@@ -35,9 +34,10 @@ class Rofi(Selector):
             *additional_args,
         ]
 
+        formatted_entries = self.__format_entries(entries)
         rofi = run(
             parameters,
-            input="\n".join(self.__format_entries(entries)),
+            input="\n".join(formatted_entries),
             capture_output=True,
             encoding="utf-8",
         )
@@ -50,14 +50,8 @@ class Rofi(Selector):
         else:
             return_action = DEFAULT()
 
-        return self.__parse_formatted_string(rofi.stdout), return_action
+        return self._find_entry_from_list(entries, formatted_entries, rofi.stdout), return_action
 
     def __format_entries(self, entries: list[Entry]) -> list[str]:
         max_width = self._calculate_max_width(entries)
         return [f"<b>{it.name}</b>{self._justify(it, max_width)}  {it.username}" for it in entries]
-
-    def __parse_formatted_string(self, formatted_string: str) -> Entry:
-        match = re.compile("<b>(?P<name>.*?) *</b>(?P<username>.*)").search(formatted_string)
-        assert match is not None
-
-        return Entry(match.group("name"), match.group("username").strip())

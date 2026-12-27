@@ -91,6 +91,14 @@ def parse_arguments() -> argparse.Namespace:
         help="Define keyboard shortcuts in the format <shortcut>:<action>:<target>, separated with a comma",
     )
     parser.add_argument(
+        "--yubikey",
+        dest="yubikey",
+        action="append",
+        type=str,
+        default=[],
+        help="Only list the accounts of the YubiKey with this serial number. May be given multiple times.",
+    )
+    parser.add_argument(
         "--typing-key-delay",
         dest="key_delay",
         action="store",

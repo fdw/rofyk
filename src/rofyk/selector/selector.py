@@ -1,4 +1,3 @@
-import re
 from abc import ABC, abstractmethod
 
 from ..models.action import CANCEL, DEFAULT, Action
@@ -61,11 +60,13 @@ class Selector(ABC):
         max_width = self._calculate_max_width(entries)
         return [f"{it.name}{self._justify(it, max_width)}  {it.username}" for it in entries]
 
-    def _parse_default_formatted_entry(self, formatted_entry: str) -> Entry:
-        match = re.compile("(?P<name>.*?) *  (?P<username>.*)").search(formatted_entry)
-        assert match is not None
-
-        return Entry(match.group("name").strip(), match.group("username").strip())
+    @staticmethod
+    def _find_entry_from_list(entries: list[Entry], formatted_entries: list[str], chosen: str) -> Entry:
+        chosen = chosen.rstrip()
+        for formatted, entry in zip(formatted_entries, entries):
+            if formatted.rstrip() == chosen:
+                return entry
+        raise ValueError(f"{chosen!r} is not one of the displayed entries")
 
 
 class NoSelectorFoundException(Exception):
