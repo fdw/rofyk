@@ -1,4 +1,4 @@
-# NEXT
+# [0.2.0] - 2026-12-28
 ## Added
 - Support for multiple YubiKeys with `--yubikey <serial>` parameter.
 - Clear clipboard after the TOTP has been copied.

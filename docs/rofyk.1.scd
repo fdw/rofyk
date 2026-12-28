@@ -1,4 +1,4 @@
-rofyk(1) "Version 0.1.0" "Rofi Third-party Add-on Documentation"
+rofyk(1) "Version 0.2.0" "Rofi Third-party Add-on Documentation"
 
 # NAME
 
