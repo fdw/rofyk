@@ -2,6 +2,8 @@
 ## A rofi (or dmenu) frontend for `ykman`
 If you manage your TOTPs with a [Yubikey](https://www.yubico.com/), `rofyk` is a frontend to easily choose and type or copy the TOTP.
 
+![screenshot of rofyk showing a selection of TOTP accounts](screenshot.png)
+
 ## Usage
 `rofyk`
 
